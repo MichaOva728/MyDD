@@ -1,0 +1,62 @@
+MyDD para Android
+=================
+
+Es la misma aplicacion (index.html) dentro de un WebView, con un puente nativo (MainActivity.kt)
+que reemplaza a la parte de Python. Notas, carpetas, imagenes, temas, contrasenas, idiomas, etc.
+funcionan igual. Los datos se guardan dentro de la app, en el telefono.
+
+IMPORTANTE: el APK todavia NO esta compilado. En el entorno donde se preparo este proyecto no hay
+Android SDK ni acceso a internet, asi que no se pudo generar ni probar. Todo lo demas esta listo:
+solo hay que compilarlo con UNO de estos tres caminos.
+
+--------------------------------------------------------------------------
+CAMINO A - GitHub (no instalas nada en tu PC)
+   1. Crea un repositorio en GitHub y sube el contenido de esta carpeta.
+   2. Pestana "Actions" > "Compilar MyDD para Android" > "Run workflow".
+   3. Al terminar (unos 5 min), descarga MyDD.apk desde "Artifacts".
+
+CAMINO B - Android Studio
+   1. Abre esta carpeta (MyDD_Android) con Android Studio (version reciente).
+   2. Espera a que termine "Gradle sync".
+   3. Menu Build > Build App Bundle(s) / APK(s) > Build APK(s).
+      El archivo queda en app\build\outputs\apk\release\app-release.apk.
+
+CAMINO C - Linea de comandos (Windows)
+   Requisitos: JDK 17, Android SDK (variable ANDROID_HOME) y Gradle 8.9
+   (o ejecuta una vez "gradle wrapper --gradle-version 8.9" para crear gradlew).
+   Doble clic en construir_apk.bat  ->  queda MyDD.apk en esta carpeta.
+   (En Linux/Mac: ./construir_apk.sh)
+
+--------------------------------------------------------------------------
+INSTALAR EN EL TELEFONO (el "instalador" en Android es el propio APK)
+   Opcion 1: copia MyDD.apk al telefono (cable, Drive, WhatsApp...), abrelo y acepta
+             "Instalar apps de origen desconocido" para esa aplicacion cuando Android lo pida.
+   Opcion 2: con el telefono conectado por USB y "Depuracion USB" activada,
+             doble clic en instalar_en_telefono.bat (necesita adb).
+   Para desinstalar: mantén pulsado el icono de MyDD > Desinstalar (se borran las notas
+   guardadas en la app; haz antes una copia o "Exportar").
+
+--------------------------------------------------------------------------
+DIFERENCIAS CON LA VERSION DE ESCRITORIO
+   - Copias de seguridad: "Elegir carpeta..." abre el selector de carpetas de Android (puede ser
+     una carpeta de Google Drive, OneDrive, Documentos, tarjeta SD...). Se crea la subcarpeta
+     "MyDD Copias" con el mismo formato de siempre, asi que las copias de Windows y Android son
+     compatibles entre si (puedes restaurar en un lado la copia del otro).
+     Las copias automaticas solo se hacen mientras MyDD esta abierto.
+   - No existe el boton "Usar OneDrive" (es un atajo de Windows); usa "Elegir carpeta...".
+   - Corrector ortografico: no se usa el de Windows; el teclado del telefono corrige mientras escribes.
+   - Exportar: abre el selector de Android para elegir donde guardar MyDD-notas.json.
+   - Los textos de ayuda que mencionan Windows u OneDrive siguen apareciendo tal cual.
+   - La ventana unica, el centrado y el instalador negro/rojo son cosas de Windows y no aplican.
+
+CAMBIAR LA INTERFAZ
+   Si modificas ..\MyDD\index.html, ejecuta "py sincronizar_index.py" (lo hace solo
+   construir_apk.bat) para copiarlo a la app Android con el puente incluido.
+
+FIRMA
+   El APK se firma con app\mydd.jks (clave de ejemplo, contrasena en app\build.gradle.kts).
+   Sirve para instalar directamente. Si algun dia publicas en Google Play, crea tu propia clave
+   y no la compartas: quien tenga la clave puede publicar "actualizaciones" de tu app.
+   Para actualizar la app instalada hay que firmar con la misma clave y subir versionCode.
+
+Requisitos del telefono: Android 7.0 (API 24) o superior.
